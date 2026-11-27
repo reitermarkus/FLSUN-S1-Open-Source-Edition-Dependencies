@@ -1,0 +1,6 @@
+{
+    "debian": [
+        "python3-atomicwrites",
+        "python3-serial"
+    ]
+}
