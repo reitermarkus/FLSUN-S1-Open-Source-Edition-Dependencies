@@ -12,6 +12,8 @@ with serial.Serial('/dev/ttyS4', 19200) as ser:
   while True:
     data = json.loads(ser.readline())
     result = data.get('result').get('drybox')
+    result['temperature'] = result.get('temperature') * 1000
+    result['humidity'] = result.get('humidity') * 1000
     result['weight'] = result.get('weight') * 10
     print(result)
     for k, v in result.items():
